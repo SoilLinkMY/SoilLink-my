@@ -180,7 +180,7 @@ function createCloudStore() {
         // Takes soil from a listing and creates the request in ONE safe step,
         // so two people can never take the same soil at the same time.
         reserve: async function(listingId, qty, requestData) {
-            await authReafy;
+            await authReady;
             const listingRef = fs.collection("listings").doc(listingId);
             const requestRef = fs.collection("requests").doc();
 
