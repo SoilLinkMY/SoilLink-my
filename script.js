@@ -8,12 +8,17 @@
    "demo mode" and saves data only in the visitor's own browser.
 ===================================================== */
 
+
 const FIREBASE_CONFIG = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyCinF-gPRC7_BWsKiYgmT0q26-DqckyzyA",
+    authDomain: "soillink-my.firebaseapp.com",
+    projectId: "soillink-my",
+    storageBucket: "soillink-my.firebasestorage.app",
+    messagingSenderId: "38631843747",
+    appId: "1:38631843747:web:f8c14b50c75de175c7dc16",
+    measurementId: "G-5GTR1VLGRK"
 };
+
 
 // Delivery estimate settings (change to match your real operations)
 const LORRY_CAPACITY_M3 = 10;   // soil per lorry trip
