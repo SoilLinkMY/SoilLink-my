@@ -121,10 +121,29 @@ function toast(title, message, type) {
    - Local (browser only): demo fallback
 ===================================================== */
 
+
 function createCloudStore() {
 
     firebase.initializeApp(FIREBASE_CONFIG);
+
     const fs = firebase.firestore();
+    const auth = firebase.auth();
+
+    // Sign in anonymously before allowing database changes
+    const authReady = auth.signInAnonymously()
+        .then(function() {
+            console.log("SoilLink connected to Firebase!");
+        })
+        .catch(function(error) {
+            console.error("Firebase authentication error:", error);
+            toast(
+                "Authentication problem",
+                "Please check Firebase Anonymous Authentication settings.",
+                "error"
+            );
+            throw error;
+        });
+
 
     return {
         mode: "cloud",
