@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SoilLink MY | Sustainable Soil Reuse</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🌱</span>
+            <h1>SoilLink <span>MY</span></h1>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#find">Find Soil</a>
+            <a href="#requests">My Requests</a>
+            <a href="#list">List Soil</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#list" class="login-button">List Your Soil</a>
+    </header>
+
+    <!-- Shows only when cloud database is not connected yet -->
+    <div id="modeBanner" class="mode-banner"></div>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h2>
+                Connecting Surplus Soil
+                <br>
+                to New Opportunities
+            </h2>
+
+            <p>
+                SoilLink MY connects construction projects with surplus
+                excavated soil to projects that require suitable soil,
+                promoting sustainable soil reuse in Malaysia.
+            </p>
+
+            <a href="#find" class="hero-button">
+                Find Available Soil →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section" id="find">
+
+        <h2>🔎 Find Available Soil</h2>
+
+        <div class="search-box">
+
+            <div class="field">
+                <label for="searchState">State</label>
+                <select id="searchState">
+                    <option value="">Select state</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="searchDistrict">District / City</label>
+                <select id="searchDistrict" disabled>
+                    <option value="">Select district / city</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="searchAddress">Delivery Location</label>
+                <input
+                    type="text"
+                    id="searchAddress"
+                    placeholder="e.g. Seksyen 20"
+                >
+            </div>
+
+            <div class="field">
+                <label for="searchType">Soil Type</label>
+                <select id="searchType">
+                    <option value="">All Soil Types</option>
+                    <option value="Clay">Clay</option>
+                    <option value="Sandy Soil">Sandy Soil</option>
+                    <option value="Topsoil">Topsoil</option>
+                    <option value="Fill Soil">Fill Soil</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="searchQuantity">Minimum Quantity (m³)</label>
+                <input
+                    type="number"
+                    id="searchQuantity"
+                    min="1"
+                    placeholder="e.g. 250"
+                >
+            </div>
+
+            <button onclick="searchSoil()" class="search-button">
+                🔎 Search
+            </button>
+
+            <button onclick="showAllSoil()" class="show-button">
+                Show All
+            </button>
+
+        </div>
+
+        <p id="searchInfo" class="search-info"></p>
+
+        <div id="soilResults" class="soil-grid"></div>
+
+    </section>
+
+
+    <!-- MY REQUESTS / DELIVERY TRACKER -->
+    <section class="requests-section" id="requests">
+
+        <h2>🚚 My Soil Requests</h2>
+
+        <div id="requestList" class="request-list"></div>
+
+    </section>
+
+
+    <!-- SUSTAINABILITY FEATURES -->
+    <section class="features" id="about">
+
+        <div class="feature">
+
+            <div class="feature-icon">♻️</div>
+
+            <h3>Promote</h3>
+            <p>Sustainability</p>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon">👷</div>
+
+            <h3>Support</h3>
+            <p>Construction Projects</p>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon">🌱</div>
+
+            <h3>Reduce</h3>
+            <p>Soil Disposal</p>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon">📍</div>
+
+            <h3>Build a Greener</h3>
+            <p>Malaysia</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- LIST SOIL FORM -->
+    <section class="container" id="list">
+
+        <h2>List Your Surplus Soil</h2>
+
+        <p>
+            Have surplus excavated soil?
+            Share your listing to connect with projects that need soil.
+        </p>
+
+        <form id="soilForm">
+
+            <label for="projectName">Project Name</label>
+
+            <input
+                type="text"
+                id="projectName"
+                placeholder="Enter project name"
+                required
+            >
+
+            <label for="listState">State</label>
+
+            <select id="listState" required>
+                <option value="">Select state</option>
+            </select>
+
+            <label for="listDistrict">District / City</label>
+
+            <select id="listDistrict" required disabled>
+                <option value="">Select district / city</option>
+            </select>
+
+            <label for="location">Area / Site Location</label>
+
+            <input
+                type="text"
+                id="location"
+                placeholder="e.g. Seksyen 7, Jalan Kebun"
+                required
+            >
+
+            <label for="soilType">Soil Type</label>
+
+            <select id="soilType" required>
+
+                <option value="">Select soil type</option>
+                <option value="Clay">Clay</option>
+                <option value="Sandy Soil">Sandy Soil</option>
+                <option value="Topsoil">Topsoil</option>
+                <option value="Fill Soil">Fill Soil</option>
+
+            </select>
+
+            <label for="quantity">Available Quantity (m³)</label>
+
+            <input
+                type="number"
+                id="quantity"
+                min="1"
+                step="any"
+                placeholder="Enter quantity in m³"
+                required
+            >
+
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                placeholder="Describe your soil"
+            ></textarea>
+
+            <button type="submit">Submit Soil Listing</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            SoilLink MY | Sustainable Soil Reuse Platform
+        </p>
+
+        <p>
+            Reuse Today, Build a Greener Tomorrow.
+        </p>
+
+    </footer>
+
+
+    <!-- REQUEST MODAL -->
+    <div id="requestModal" class="modal-overlay">
+        <div class="modal">
+
+            <h2>Request Soil</h2>
+
+            <p id="modalFrom"></p>
+            <p id="modalTo"></p>
+            <p id="modalAvailable"></p>
+
+            <label for="modalQuantity">Quantity needed (m³)</label>
+            <input type="number" id="modalQuantity" min="1" step="any">
+
+            <div class="eta-preview" id="modalEta"></div>
+
+            <div class="modal-actions">
+                <button class="cancel-button" onclick="closeModal()">Cancel</button>
+                <button class="confirm-button" id="confirmBtn" onclick="confirmRequest()">Confirm Request</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div id="toastContainer" class="toast-container"></div>
+
+
+    <!-- Firebase (cloud database). Safe to keep even if you haven't set it up yet. -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
